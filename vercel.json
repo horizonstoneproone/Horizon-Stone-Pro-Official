@@ -1,5 +1,0 @@
-{
-  "rewrites": [
-    { "source": "/carlos-molero", "destination": "/carlos-molero.html" }
-  ]
-}
