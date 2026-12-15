@@ -26,6 +26,11 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July", "Augus
           "September", "October", "November", "December"]
 CONTACT = {"name": "Laura Rogers", "role": "Public Relations", "email": "Laura.rogers@horizonstonepro.com"}
 ARROW = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg>'
+def logo_svg(n):
+    return ('<svg class="hmark" viewBox="0 0 40 40" width="%d" height="%d" aria-hidden="true"><rect width="40" height="40" rx="6" fill="#123A7A"/>'
+            '<path d="M11 10v20M29 10v20M11 20h18" stroke="#fff" stroke-width="3.2" stroke-linecap="square"/><path d="M5 34h30" stroke="#C9B79C" stroke-width="2"/></svg>') % (n, n)
+
+
 OLD_ROBOTS = '<meta name="robots" content="noindex, nofollow" />'
 NEW_ROBOTS = '<meta name="robots" content="index, follow" />'
 
@@ -113,7 +118,7 @@ def render_plain(meta, body):
     paras = [" ".join(p.split()) for p in re.split(r"\n\s*\n", body.strip()) if p.strip()]
     out, i, n = [], 0, len(paras)
     if i < n and paras[i].upper() == "FOR IMMEDIATE RELEASE":
-        out.append('<p class="prlabel">%s</p>' % esc(paras[i]))
+        meta["_release"] = True
         i += 1
     if i < n and paras[i].strip().lower() == meta["title"].strip().lower():
         i += 1  # headline repeated in the body: it is already the page title
@@ -151,7 +156,12 @@ def render_plain(meta, body):
             i += 1
         elif re.match(r'^["\u201c].+["\u201d]', p) and re.match(r'^["\u201c](.+?)["\u201d]\s+(\S.*)$', p):
             m = re.match(r'^["\u201c](.+?)["\u201d]\s+(\S.*)$', p)
-            out.append("<blockquote><p>\u201c%s\u201d</p><footer>%s</footer></blockquote>" % (inline(m.group(1)), inline(m.group(2))))
+            if meta.get("quote_name"):
+                photo = ('<img src="%s" alt="%s" width="720" height="850" loading="lazy">' % (esc(meta["quote_photo"]), esc(meta.get("quote_photo_alt", meta["quote_name"])))) if meta.get("quote_photo") else ""
+                out.append('<figure class="leader">%s<div><blockquote><p>\u201c%s\u201d</p></blockquote><figcaption>said <b>%s</b>, %s.</figcaption></div></figure>'
+                           % (photo, inline(m.group(1)), esc(meta["quote_name"]), esc(meta.get("quote_title", ""))))
+            else:
+                out.append("<blockquote><p>\u201c%s\u201d</p><footer>%s</footer></blockquote>" % (inline(m.group(1)), inline(m.group(2))))
             i += 1
         elif len(p) < 70 and not re.search(r'[.,;:!?"\u201d]$', p) and i > 0:
             out.append("<h2>%s</h2>" % inline(p))
@@ -167,8 +177,10 @@ def render_plain(meta, body):
     return "\n".join(out)
 
 
-def parse_post_md(text, folder_name, need_image=False):
+def parse_post_md(text, folder_name, need_image=False, extra=None):
     meta, body, plain = split_header(text)
+    if extra:
+        meta.update(extra)
     for k in ("title", "date", "category"):
         if not meta.get(k):
             die("post is missing '%s'" % k)
@@ -324,10 +336,9 @@ def human_date(d):
 def load_posts(root):
     posts = []
     for p in sorted((root / "tools" / "posts").glob("*/post.md")):
-        meta, body = parse_post_md(p.read_text(encoding="utf-8"), p.parent.name)
-        extra = p.parent / "extra.json"
-        if extra.exists():
-            meta.update(json.loads(extra.read_text(encoding="utf-8")))
+        ex = p.parent / "extra.json"
+        meta, body = parse_post_md(p.read_text(encoding="utf-8"), p.parent.name,
+                                   extra=json.loads(ex.read_text(encoding="utf-8")) if ex.exists() else None)
         meta["_body_md"] = body
         meta["_folder"] = p.parent
         posts.append(meta)
@@ -347,24 +358,25 @@ def card_html(m):
     s = m["slug"]
     return (
         '<article class="ncard" data-cat="%(c)s">'
-        '<a class="nimg" href="/news/%(s)s.html" tabindex="-1" aria-hidden="true"><img src="/img/news/%(s)s-card.jpg" alt="" width="%(w)d" height="%(h)d" loading="lazy"></a>'
+        '<a class="nimg" href="/news/%(s)s" tabindex="-1" aria-hidden="true"><img src="/img/news/%(s)s-card.jpg" alt="" width="%(w)d" height="%(h)d" loading="lazy"></a>'
         '<div class="nbody"><div class="nmeta">%(tag)s%(time)s</div>'
-        '<h3><a href="/news/%(s)s.html">%(t)s</a></h3><p>%(e)s</p>'
-        '<a class="nmore" href="/news/%(s)s.html" aria-label="Read: %(ta)s">Read more %(arrow)s</a></div></article>'
+        '<h3><a href="/news/%(s)s">%(t)s</a></h3><p>%(e)s</p>'
+        '<a class="nmore" href="/news/%(s)s" aria-label="Read: %(ta)s">Read more %(arrow)s</a></div></article>'
     ) % dict(c=CATS[m["category"]], s=s, w=m["_cw"], h=m["_ch"], tag=tag_html(m["category"]), time=time_html(m),
              t=esc(m["title"]), ta=esc(m["title"]), e=esc(m["excerpt"]), arrow=ARROW)
 
 
-def featured_html(m):
+def featured_html(m, home=False):
     s = m["slug"]
+    hl = "h3" if home else "h2"
     return (
         '<article class="nfeat" data-cat="%(c)s">'
-        '<a class="nimg" href="/news/%(s)s.html" tabindex="-1" aria-hidden="true"><img src="/img/news/%(s)s.jpg" alt="" width="%(w)d" height="%(h)d" fetchpriority="high"></a>'
+        '<a class="nimg" href="/news/%(s)s" tabindex="-1" aria-hidden="true"><img src="/img/news/%(s)s.jpg" alt="" width="%(w)d" height="%(h)d" fetchpriority="high"><span class="nbadge">%(logo)s<b>Horizon Stone Pro</b><small>Newsroom</small></span></a>'
         '<div class="nfb"><p class="eyebrow">Featured story</p><div class="nmeta">%(tag)s%(time)s</div>'
-        '<h2><a href="/news/%(s)s.html">%(t)s</a></h2><p class="nex">%(e)s</p>'
-        '<div class="cta"><a class="btn btn-blue" href="/news/%(s)s.html">Read the story %(arrow)s</a></div></div></article>'
+        '<%(hl)s class="nft"><a href="/news/%(s)s">%(t)s</a></%(hl)s><p class="nex">%(e)s</p>'
+        '<div class="cta"><a class="btn btn-blue" href="/news/%(s)s">Read the %(what)s %(arrow)s</a></div></div></article>'
     ) % dict(c=CATS[m["category"]], s=s, w=m["_hw"], h=m["_hh"], tag=tag_html(m["category"]), time=time_html(m),
-             t=esc(m["title"]), e=esc(m["excerpt"]), arrow=ARROW)
+             t=esc(m["title"]), e=esc(m["excerpt"]), arrow=ARROW, hl=hl, logo=logo_svg(30), what="release" if m["category"] == "Press Release" else "story")
 
 
 def attach_dims(posts, root):
@@ -391,6 +403,16 @@ def body_region(posts, root):
         parts.append('<p class="nnone" hidden>No stories in this category yet. <a href="news.html#all" data-filter="all">Show all stories</a></p>')
     parts.append("</div></section>")
     return "\n".join(parts)
+
+
+def home_region(posts):
+    if not posts:
+        return ""
+    cards = ""
+    if len(posts) > 1:
+        cards = '<div class="ngrid n2">%s</div>' % "\n".join(card_html(p) for p in posts[1:3])
+    return ('<section class="sec stone nhome" id="news"><div class="wrap"><div class="shead row"><div><p class="eyebrow">Newsroom</p><h2>Latest news.</h2></div>'
+            '<a class="btn btn-line" href="/news.html">Visit the Newsroom %s</a></div>%s%s</div></section>' % (ARROW, featured_html(posts[0], True), cards))
 
 
 def replace_region(text, name, content):
@@ -438,7 +460,7 @@ def jsonld(m, url, og, hero):
                 "articleSection": m["category"], "inLanguage": "en-US",
                 "author": author,
                 "publisher": {"@type": "Organization", "name": "Horizon Stone Pro LLC", "url": SITE,
-                              "logo": {"@type": "ImageObject", "url": SITE + "/apple-touch-icon.png"}},
+                              "logo": {"@type": "ImageObject", "url": SITE + "/android-chrome-512x512.png", "width": 512, "height": 512}},
             },
             {
                 "@type": "BreadcrumbList",
@@ -455,7 +477,7 @@ def jsonld(m, url, og, hero):
 
 def render_article(m, posts, tpl, root):
     slug = m["slug"]
-    url = "%s/news/%s.html" % (SITE, slug)
+    url = "%s/news/%s" % (SITE, slug)
     og = "%s/img/news/%s-og.jpg" % (SITE, slug)
     hero = "%s/img/news/%s.jpg" % (SITE, slug)
     hw, hh = Image.open(root / "img" / "news" / (slug + ".jpg")).size
@@ -469,7 +491,7 @@ def render_article(m, posts, tpl, root):
         "{{TITLE}}": esc(m["title"]), "{{DESC}}": esc(m["excerpt"]), "{{EXCERPT}}": esc(m["excerpt"]), "{{LEAD}}": esc(m.get("dek") or m["excerpt"]),
         "{{SLUG}}": slug, "{{URL}}": url, "{{URL_ENC}}": urllib.parse.quote(url, safe=""),
         "{{OG_IMAGE}}": og, "{{CATEGORY}}": esc(m["category"]), "{{CAT_SLUG}}": CATS[m["category"]],
-        "{{DATE_ISO}}": m["date_obj"].isoformat(), "{{DATE_HUMAN}}": human_date(m["date_obj"]),
+        "{{DATE_ISO}}": m["date_obj"].isoformat(), "{{DATE_MOD}}": (m.get("updated") or m["date_obj"].isoformat()), "{{DATE_HUMAN}}": human_date(m["date_obj"]),
         "{{READ_MIN}}": str(max(1, math.ceil(words / 200))),
         "{{AUTHOR_BLOCK}}": byline,
         "{{HERO_IMG}}": "/img/news/%s.jpg" % slug, "{{HERO_W}}": str(hw), "{{HERO_H}}": str(hh),
@@ -478,6 +500,7 @@ def render_article(m, posts, tpl, root):
         "{{MEDIA_CONTACT}}": media_contact_html() if (m["category"] == "Press Release" and not m.get("_has_contact")) else "",
         "{{JSONLD}}": jsonld(m, url, og, hero),
         "{{RELATED}}": related_html(m, posts),
+        "{{RELEASE_BAR}}": ('<div class="relbar"><div class="wrap"><b>For immediate release</b><span>Atlanta, GA &middot; %s</span></div></div>' % human_date(m["date_obj"])) if m["category"] == "Press Release" else "",
     }
     out = tpl.replace(OLD_ROBOTS, NEW_ROBOTS)
     for k, v in reps.items():
@@ -498,9 +521,47 @@ def update_sitemap(posts, root):
                 % (loc, last, freq, prio))
     add = entry(SITE + "/news.html", latest, "weekly", "0.7")
     for m in posts:
-        add += entry("%s/news/%s.html" % (SITE, m["slug"]), m.get("updated") or m["date_obj"].isoformat(), "monthly", "0.6")
+        add += entry("%s/news/%s" % (SITE, m["slug"]), m.get("updated") or m["date_obj"].isoformat(), "monthly", "0.6")
     xml = xml.replace("</urlset>", add + "</urlset>")
     p.write_text(xml, encoding="utf-8")
+
+
+def rfc822(d):
+    return datetime.datetime(d.year, d.month, d.day, 8, 0, 0).strftime("%a, %d %b %Y %H:%M:%S -0600")
+
+
+def write_feed(posts, root):
+    def x(t):
+        return (t or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    items = []
+    for m in posts[:30]:
+        url = "%s/news/%s" % (SITE, m["slug"])
+        img = root / "img" / "news" / (m["slug"] + "-og.jpg")
+        enc = '<enclosure url="%s/img/news/%s-og.jpg" length="%d" type="image/jpeg"/>' % (SITE, m["slug"], img.stat().st_size) if img.exists() else ""
+        items.append("    <item>\n      <title>%s</title>\n      <link>%s</link>\n      <guid isPermaLink=\"true\">%s</guid>\n      <pubDate>%s</pubDate>\n      <category>%s</category>\n      <description>%s</description>\n      %s\n    </item>"
+                     % (x(m["title"]), url, url, rfc822(m["date_obj"]), x(m["category"]), x(m["excerpt"]), enc))
+    last = rfc822(posts[0]["date_obj"]) if posts else rfc822(datetime.date.today())
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n'
+           '    <title>Horizon Stone Pro News</title>\n    <link>%s/news.html</link>\n'
+           '    <description>Press releases, project stories, expert articles and team profiles from Horizon Stone Pro LLC, an EPCM firm in Atlanta, Georgia.</description>\n'
+           '    <language>en-us</language>\n    <lastBuildDate>%s</lastBuildDate>\n    <atom:link href="%s/feed.xml" rel="self" type="application/rss+xml"/>\n%s\n  </channel>\n</rss>\n'
+           % (SITE, last, SITE, "\n".join(items)))
+    (root / "feed.xml").write_text(xml, encoding="utf-8")
+
+
+def index_seo(posts):
+    og = "%s/img/news/%s-og.jpg" % (SITE, posts[0]["slug"]) if posts else SITE + "/android-chrome-512x512.png"
+    d = {"@context": "https://schema.org", "@type": "CollectionPage", "@id": SITE + "/news.html#page",
+         "url": SITE + "/news.html", "name": "News | Horizon Stone Pro",
+         "description": "Press releases, team profiles, expert articles and project write-ups from Horizon Stone Pro LLC, an EPCM firm in Atlanta, Georgia.",
+         "inLanguage": "en-US", "isPartOf": {"@type": "WebSite", "name": "Horizon Stone Pro", "url": SITE},
+         "publisher": {"@type": "Organization", "name": "Horizon Stone Pro LLC", "url": SITE,
+                       "logo": {"@type": "ImageObject", "url": SITE + "/android-chrome-512x512.png", "width": 512, "height": 512}},
+         "mainEntity": {"@type": "ItemList", "numberOfItems": len(posts), "itemListOrder": "https://schema.org/ItemListOrderDescending",
+                        "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": "%s/news/%s" % (SITE, m["slug"]), "name": m["title"]} for i, m in enumerate(posts)]}}
+    return ('<meta property="og:image" content="%s" />\n<meta property="og:image:width" content="1200" />\n<meta property="og:image:height" content="630" />\n'
+            '<meta name="twitter:image" content="%s" />\n<script type="application/ld+json">\n%s\n</script>'
+            % (og, og, json.dumps(d, indent=2, ensure_ascii=False).replace("</", "<\\/")))
 
 
 def build_all(root, quiet=False):
@@ -513,18 +574,28 @@ def build_all(root, quiet=False):
         (root / "news" / (m["slug"] + ".html")).write_text(render_article(m, posts, tpl, root), encoding="utf-8")
     idx = root / "news.html"
     idx.write_text(replace_region(idx.read_text(encoding="utf-8"), "BODY", body_region(posts, root)), encoding="utf-8")
+    home = root / "index.html"
+    if home.exists() and "<!-- NEWS:HOME:START -->" in home.read_text(encoding="utf-8"):
+        home.write_text(replace_region(home.read_text(encoding="utf-8"), "HOME", home_region(posts)), encoding="utf-8")
+    idx = root / "news.html"
+    idx.write_text(replace_region(idx.read_text(encoding="utf-8"), "SEO", index_seo(posts)), encoding="utf-8")
     update_sitemap(posts, root)
+    write_feed(posts, root)
     if not quiet:
         print("Built %d post(s): %s" % (len(posts), ", ".join(m["slug"] for m in posts) or "(none - showing the coming-soon state)"))
     return posts
 
 
-def ingest(folder, root, image=None, alt=None, caption=None, slug_override=None):
+def ingest(folder, root, image=None, alt=None, caption=None, slug_override=None, quote_by=None, quote_photo=None):
     folder = Path(folder).resolve()
     src_md = folder / "post.md"
     if not src_md.exists():
         die("%s has no post.md" % folder)
-    meta, body = parse_post_md(src_md.read_text(encoding="utf-8"), folder.name, need_image=True)
+    ex_in = {}
+    if quote_by:
+        qn, _, qt = quote_by.partition("|")
+        ex_in.update(quote_name=qn.strip(), quote_title=qt.strip(), quote_photo=quote_photo or "")
+    meta, body = parse_post_md(src_md.read_text(encoding="utf-8"), folder.name, need_image=True, extra=ex_in)
     slug = re.sub(r"[^a-z0-9-]+", "-", slug_override.lower()).strip("-") if slug_override else meta["slug"]
     hero_src = Path(image).resolve() if image else folder / (meta.get("image") or "")
     if not hero_src.is_file():
@@ -538,6 +609,7 @@ def ingest(folder, root, image=None, alt=None, caption=None, slug_override=None)
     extra = {"slug": slug} if slug_override else {}
     if (dest / "extra.json").exists():
         extra = json.loads((dest / "extra.json").read_text(encoding="utf-8"))
+    extra.update(ex_in)
     if alt:
         extra["image_alt"] = alt
     if caption:
@@ -558,6 +630,8 @@ def main():
     ap.add_argument("--remove", metavar="SLUG", help="unpublish a post")
     ap.add_argument("--image", help="hero image file (overrides / replaces the Image: line in post.md)")
     ap.add_argument("--slug", help="URL slug override (default: the folder name, or 'Slug:' in post.md)")
+    ap.add_argument("--quote-by", help="'Name|Title' - show the first quote in the release as a branded leadership quote")
+    ap.add_argument("--quote-photo", help="site path of the speaker photo, e.g. /img/carlos-b.jpg")
     ap.add_argument("--alt", help="alt text for the hero image")
     ap.add_argument("--caption", help="optional hero image caption")
     a = ap.parse_args()
@@ -571,7 +645,7 @@ def main():
             f.unlink()
         print("Removed", a.remove)
     elif a.folder:
-        ingest(a.folder, root, a.image, a.alt, a.caption, a.slug)
+        ingest(a.folder, root, a.image, a.alt, a.caption, a.slug, a.quote_by, a.quote_photo)
     elif not a.rebuild:
         ap.error("give a post folder, or use --rebuild / --remove SLUG")
     build_all(root)
