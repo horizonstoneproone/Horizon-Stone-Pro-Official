@@ -1,4 +1,18 @@
 {
+  "redirects": [
+    { "source": "/assets/img/fed/bid-support.jpg", "destination": "/img/bid-support.jpg", "permanent": true },
+    { "source": "/assets/img/fed/fed-projects.jpg", "destination": "/img/fed-projects.jpg", "permanent": true },
+    { "source": "/assets/img/fed/sam-registered.jpg", "destination": "/img/sam-registered.jpg", "permanent": true },
+    { "source": "/assets/img/services/cad.jpg", "destination": "/img/cad.jpg", "permanent": true },
+    { "source": "/assets/img/services/docs.jpg", "destination": "/img/docs.jpg", "permanent": true },
+    { "source": "/assets/img/services/estimating.jpg", "destination": "/img/estimating.jpg", "permanent": true },
+    { "source": "/assets/img/work/civil.jpg", "destination": "/img/civil.jpg", "permanent": true },
+    { "source": "/assets/img/work/commercial.jpg", "destination": "/img/commercial.jpg", "permanent": true },
+    { "source": "/assets/img/work/industrial.jpg", "destination": "/img/industrial.jpg", "permanent": true },
+    { "source": "/assets/img/work/renewable.jpg", "destination": "/img/renewable.jpg", "permanent": true },
+    { "source": "/assets/img/work/residential.jpg", "destination": "/img/residential.jpg", "permanent": true },
+    { "source": "/assets/img/work/roofing.jpg", "destination": "/img/roofing.jpg", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",
