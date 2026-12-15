@@ -133,6 +133,7 @@
   /* ---- scroll-driven pieces ---- */
   var heroFigs=$('.heroimg,.ph2 figure');
   var xtl=$('.xtl')[0];
+  var prose=$('.art .prose')[0];
   var xts=xtl?$('.xt',xtl):[];
   var ticking=false;
   function frame(){
@@ -141,7 +142,9 @@
     var vh=w.innerHeight;
     if(hd)hd.classList.toggle('sc',y>24);
     var max=Math.max(1,root.scrollHeight-vh);
-    spi.style.transform='scaleX('+clamp(y/max,0,1).toFixed(4)+')';
+    var pgp=clamp(y/max,0,1);
+    if(prose){var pr=prose.getBoundingClientRect();pgp=clamp((vh*0.75-pr.top)/(pr.height+vh*0.15),0,1);}
+    spi.style.transform='scaleX('+pgp.toFixed(4)+')';
     if(!rm){
       heroFigs.forEach(function(f){
         var r=f.getBoundingClientRect();
@@ -165,7 +168,7 @@
     var FADE=[
       '.eyebrow','.shead .sub','.fedtop>p','.pillar','.wrow','.dcard','.step','.fcard','.pcard','.tq','.xsvc','.xcat>.xl','.xchip','.xp','.xr',
       '.xtools article','.xfi div','.xnotes div','.xt','.also>*','.naics>*','.lbody>*','.qgrid>.ql>*','.qgrid>div>*:not(.form)','.form','.cgrid2>div>*',
-      '.crows>div','.cbb>*','.cbg>div>p','.fnote','.xbig','.cta.center','.legend','.ft .ftgrid>div','.rlist li','.pnote','.toc','.acc details','.pgx>*:not(.toc)>*','.stats>div','.whyl>.eyebrow','.covgrid>div:first-child>.sub','.sub','.nfeat','.ncard','.nhead','.nempty','.nghc','.mcontact','.nmedia-in>div','.share','.art-foot','.prose>*'
+      '.crows>div','.cbb>*','.cbg>div>p','.fnote','.xbig','.cta.center','.legend','.ft .ftgrid>div','.rlist li','.pnote','.toc','.acc details','.pgx>*:not(.toc)>*','.stats>div','.whyl>.eyebrow','.covgrid>div:first-child>.sub','.sub','.nfeat','.ncard','.nfacts span','.nfact','.nmc>*','.leader','.nhead','.nempty','.nghc','.mcontact','.nmedia-in>div','.share','.art-foot','.prose>*'
     ].join(',');
     var UNMASK='.pph,.whyimg,.tcard,.gal figure,.xl figure,.xsp,.dcard,.xi,.lport,.ql,.ncard,.nfeat,.art-img,.prose figure';
     var io=new IntersectionObserver(function(es){
@@ -285,9 +288,9 @@
 
   /* ---- cursor spotlight + tilt (desktop pointers only) ---- */
   if(fine&&!rm){
-    $('.dcard,.pcard,.xsvc,.fcard,.tq,.xtools article,.need,.xfi div').forEach(function(c){
+    $('.dcard,.pcard,.xsvc,.fcard,.tq,.xtools article,.need,.xfi div,.ncard').forEach(function(c){
       c.classList.add('spot');
-      var tilt=c.matches('.dcard,.pcard,.xsvc,.fcard');
+      var tilt=c.matches('.dcard,.pcard,.xsvc,.fcard,.ncard');
       if(tilt)c.classList.add('tilt');
       var pend=null,pe=null;
       function paint(){

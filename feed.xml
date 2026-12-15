@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Horizon Stone Pro News</title>
+    <link>https://www.horizonstonepro.com/news.html</link>
+    <description>Press releases, project stories, expert articles and team profiles from Horizon Stone Pro LLC, an EPCM firm in Atlanta, Georgia.</description>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 14 Dec 2026 08:00:00 -0600</lastBuildDate>
+    <atom:link href="https://www.horizonstonepro.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Horizon Stone Pro LLC Launches as an EPCM Firm Headquartered in Atlanta, Georgia</title>
+      <link>https://www.horizonstonepro.com/news/horizon-stone-pro-launches-epcm-firm-atlanta</link>
+      <guid isPermaLink="true">https://www.horizonstonepro.com/news/horizon-stone-pro-launches-epcm-firm-atlanta</guid>
+      <pubDate>Mon, 14 Dec 2026 08:00:00 -0600</pubDate>
+      <category>Press Release</category>
+      <description>Horizon Stone Pro LLC, a small business EPCM firm headquartered in Atlanta, Georgia, today announced its launch as a provider of engineering, procurement and construction management services for public and private projects.</description>
+      <enclosure url="https://www.horizonstonepro.com/img/news/horizon-stone-pro-launches-epcm-firm-atlanta-og.jpg" length="128878" type="image/jpeg"/>
+    </item>
+  </channel>
+</rss>
