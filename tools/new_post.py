@@ -158,7 +158,7 @@ def render_plain(meta, body):
             m = re.match(r'^["\u201c](.+?)["\u201d]\s+(\S.*)$', p)
             if meta.get("quote_name"):
                 photo = ('<img src="%s" alt="%s" width="720" height="850" loading="lazy">' % (esc(meta["quote_photo"]), esc(meta.get("quote_photo_alt", meta["quote_name"])))) if meta.get("quote_photo") else ""
-                out.append('<figure class="leader">%s<div><blockquote><p>\u201c%s\u201d</p></blockquote><figcaption>said <b>%s</b>, %s.</figcaption></div></figure>'
+                out.append('<figure class="leader">%s<div><blockquote><p>\u201c%s\u201d</p></blockquote><figcaption><span class="lsaid">said <b>%s</b>, %s.</span></figcaption></div></figure>'
                            % (photo, inline(m.group(1)), esc(meta["quote_name"]), esc(meta.get("quote_title", ""))))
             else:
                 out.append("<blockquote><p>\u201c%s\u201d</p><footer>%s</footer></blockquote>" % (inline(m.group(1)), inline(m.group(2))))

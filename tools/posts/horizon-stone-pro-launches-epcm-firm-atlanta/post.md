@@ -14,7 +14,7 @@ EPCM stands for Engineering, Procurement and Construction Management. Under this
 
 Horizon Stone Pro's services include civil and MEP engineering support, drawing production, procurement coordination, and construction management with scheduling, document control, cost control and quality assurance. The company also provides estimating and support for solar and battery storage projects. Engineering support covers civil work, such as site design, drainage and stormwater, and feasibility studies, as well as mechanical, electrical and plumbing design support. Procurement services include vendor sourcing, bid comparisons, expediting and delivery tracking, and construction management includes schedule updates, document control and progress reporting through closeout.
 
-"Our goal is to give owners and contractors one accountable team across engineering, procurement and construction management," the company said.
+"Our goal is to give owners and contractors one accountable team across engineering, procurement and construction management," said Carlos Molero, Director of Operations at Horizon Stone Pro.
 
 Horizon Stone Pro is registered in SAM.gov for federal contracting. The company serves Georgia, Texas and the Southeast, with remote delivery nationwide, and its team works in English and Spanish. This approach lets clients add engineering, procurement and project controls capacity without adding full-time staff, while keeping design, sourcing and construction oversight coordinated through a single team.
 
