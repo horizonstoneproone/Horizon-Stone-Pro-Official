@@ -500,6 +500,7 @@ h1 .ln{display:block}h1 .ln3{color:var(--cy);font-weight:300;letter-spacing:-.03
 .ok[hidden]{display:none}
 .form .btn.btn-blue.wide{border-radius:4px}
 .cookie.hide{display:none}
+.cookie{z-index:90}.mnav{background:#fff}
 @media(max-width:1100px){.ph2 .wrap{grid-template-columns:1fr;gap:36px}
 .ph2 h1{font-size:48px}
 .ph2 figure{height:300px}}
