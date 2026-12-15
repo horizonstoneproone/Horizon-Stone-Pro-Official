@@ -391,8 +391,6 @@ html.js .step.rv.in .sn{scale:1}
   .tq .qm{font-size:72px;height:34px}
   .tq blockquote{font-size:22px;margin:8px 0 22px}
 }
-=======
-
 
 /* ======================================================================
    NEWS  (index, cards, article template)
@@ -417,6 +415,10 @@ html.js .step.rv.in .sn{scale:1}
 .nfeat h2 a,.ncard h3 a{background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .5s var(--ease),color .3s}
 .nfeat:hover h2 a,.ncard:hover h3 a{background-size:100% 2px;color:var(--blue)}
 .nex{font-size:17.5px;color:#46526a;line-height:1.6;margin-bottom:30px;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+#latest-news .shead{margin-bottom:40px}
+#latest-news .nfeat .nimg{min-height:0;aspect-ratio:16/10}
+#latest-news .nfb{padding:48px 44px}
+#latest-news .nfeat h2{font-size:34px}
 
 /* latest stories + filter */
 .nhead{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin:96px 0 0;padding-bottom:26px;border-bottom:1.5px solid var(--ink)}
