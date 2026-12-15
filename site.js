@@ -26,6 +26,9 @@
       body:new FormData(f)
     }).then(function(response){
       if(!response.ok) throw new Error('Submission failed');
+      return response.json().catch(function(){return {};});
+    }).then(function(data){
+      if(data&&(data.success===false||data.success==='false')) throw new Error('Submission rejected');
       if(ok)ok.hidden=false;
       if(typeof fbq==='function') fbq('track','Lead');
       if(typeof gtag==='function') gtag('event','generate_lead',{event_category:'form'});
