@@ -448,3 +448,19 @@ d.querySelectorAll('.tcard,.pillar,.fcard').forEach(c=>{c.addEventListener('poin
     },{passive:true});
   });
 })();
+
+
+/* ===== Compact service lists: always open on desktop, collapsible on phones ===== */
+(function(){
+  var ds=document.querySelectorAll('.svacc details');
+  if(!ds.length||!window.matchMedia)return;
+  var mq=window.matchMedia('(max-width:720px)');
+  function sync(){
+    for(var i=0;i<ds.length;i++){
+      var d=ds[i];
+      d.open=mq.matches?d.hasAttribute('data-keep'):true;
+    }
+  }
+  sync();
+  if(mq.addEventListener)mq.addEventListener('change',sync);else if(mq.addListener)mq.addListener(sync);
+})();

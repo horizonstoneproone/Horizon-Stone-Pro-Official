@@ -997,3 +997,113 @@ html.rm .prose .leader:after{transform:none!important}
 .prose .leader:before{font-family:var(--sans)!important;font-weight:800}
 .prose .leader{border-radius:var(--r)!important}
 
+
+
+/* ===== 4. Condensed layout: services grouped into compact categories, tighter rhythm (same Blueprint look, existing components) ===== */
+/* page rhythm */
+.home .sec,.svcs .sec{padding:88px 0}
+.home .shead,.svcs .shead{margin-bottom:40px}
+.home .cband{padding:100px 0}
+.cband.plain{padding:84px 0}
+.svcs .sec.tight{padding:40px 0 68px}
+/* service categories: one short line + a compact list (home cards and the services page share the .svacc accordion) */
+.pillars{gap:20px}
+.pillars .pph{aspect-ratio:16/6}
+.pillars .pb{padding:20px 24px 22px}
+.pillars .ptop{margin-bottom:8px}
+.pillars .pb h3{font-size:24px;margin-bottom:6px}
+.pillars .pb>p:not(.tag):not(.foot){font-size:15px;line-height:1.5}
+.pillars .foot{margin-top:14px;font-size:11.5px}
+.also{margin-top:22px}
+.svacc{border-top:1px solid var(--ln2);margin-top:14px}
+.svacc details,.svacc details[open]{border-bottom:0;background:none}
+.svacc summary,.acc.svacc details[open] summary{padding:12px 2px;grid-template-columns:34px 1fr 26px}
+.svacc .an{font-size:12px}
+.svacc .aq{font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--tx)}
+.svacc .aa{padding:0;max-width:none;font-size:inherit}
+.svacc .aa ul{padding:0;margin:0}
+.pb .svl li{display:block;counter-increment:none;padding:9px 0;border-top:1px solid var(--ln);font-size:14.5px;line-height:1.45;color:#33415a;margin:0}
+.pb .svl li::before{content:none}
+.pb .svl li:first-child{border-top:0;padding-top:2px}
+.svl b{display:block;font-weight:700;font-size:15.5px;color:var(--tx)}
+.svl span{color:var(--mu)}
+.svl .badge{position:static;display:inline-block;margin-left:8px;padding:2px 7px;font-style:normal;font-size:10.5px;font-weight:600;vertical-align:2px}
+@media(min-width:721px){.svacc summary{display:none}}
+/* sectors, gallery: shorter blocks */
+.home .tcard{min-height:310px}
+.home .tcap{padding:20px 22px 22px}
+.home .tcap .tk{margin-bottom:10px}
+.home .tcap h3{font-size:20px;margin-bottom:6px}
+.home .tcap p{font-size:14px;line-height:1.5}
+.home .tcap small{margin-top:10px;padding-top:9px}
+.home .trades,.home .fedgrid{gap:16px}
+.home .gal{grid-template-columns:repeat(3,1fr);grid-template-rows:240px;gap:16px}
+.home .gf.g1{grid-row:auto}
+.home .gf figcaption{font-size:17px;padding:34px 18px 14px}
+/* why, team, process, coverage, federal */
+.home .whygrid{gap:56px}
+.home .whyimg{margin-top:28px;aspect-ratio:16/10}
+.home .wrow{padding:20px 0}
+.home .wrow h3{font-size:22px;margin-bottom:4px}
+.home .tgrid2{gap:56px}
+.home .dirb{margin:24px 0 16px;padding:20px 24px}
+.home .rlist{margin-bottom:22px}
+.home .rlist li{padding:12px 0}
+.home .covgrid{gap:48px}
+.home .fedtop{margin-bottom:36px}
+.home .fcard{padding:22px 24px}
+.home .fcard h3{margin:8px 0 6px}
+.home .fcard ol{margin:12px 0}
+.home .fcard li{padding:7px 0}
+.home .naics{margin-top:28px}
+.home .step .node{margin-bottom:18px}
+/* services page: compact category rows */
+.xcat{grid-template-columns:260px 1fr;gap:36px;padding:28px 0}
+.xl h3{font-size:30px;margin:6px 0 4px}
+.xdesc{color:var(--mu);font-size:15.5px;margin-bottom:14px}
+.xl figure{height:112px}
+.xsg{gap:14px}
+.xsvc{padding:18px 20px 20px}
+.xsvc h3{font-size:20px;margin-bottom:6px}
+.xsvc p{font-size:14.5px}
+.xsvc .badge{top:16px;right:16px}
+.svacc .xsg{padding-top:2px}
+.svcs .xchip{padding:10px 16px}
+.svcs .xchip b{font-size:16px}
+.xi img{height:170px}
+.xi span{font-size:20px;padding:10px 0}
+@media(max-width:1100px){.xcat{grid-template-columns:1fr;gap:16px;padding:24px 0}.xl figure{height:140px}}
+@media(min-width:721px) and (max-width:1080px){.pillars .pillar:last-child,.home .fedgrid .fcard:last-child{grid-column:1/-1}}
+@media(max-width:720px){
+.home .sec,.svcs .sec{padding:56px 0}
+.home .shead,.svcs .shead{margin-bottom:26px}
+.home .cband{padding:64px 0}.cband.plain{padding:60px 0}
+.svcs .sec.tight{padding:28px 0 48px}
+.pillars{gap:14px}
+.pillars .pph{aspect-ratio:16/5}
+.pillars .pb{padding:18px 18px 18px}
+.svacc{margin-top:10px}
+.svacc summary{display:grid;cursor:pointer}
+.xsg{grid-template-columns:1fr}
+.xl figure{height:110px}
+.xi img{height:110px}.xi span{font-size:16px}
+.svcs .xchip{padding:8px 12px}.svcs .xchip b{font-size:14.5px}.svcs .xchip span{font-size:10.5px}
+/* card rows that scroll sideways instead of stacking */
+.hsnap{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:0 20px 10px;scroll-padding-inline:20px;-webkit-overflow-scrolling:touch}
+.hsnap>*{flex:0 0 84%;scroll-snap-align:start}
+.hsnap:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.fed .hsnap:focus-visible{outline-color:#a9c4f5}
+.home .tcard{min-height:330px}
+.home .gal{grid-template-columns:1fr 1fr;grid-template-rows:170px 130px;gap:12px}
+.home .gf.g1{grid-column:1/-1}
+.home .whyimg{margin-top:20px}.home .whygrid{gap:44px}
+.home .wrow{padding:16px 0}
+.home .lport{max-width:280px}
+.home .tgrid2{gap:36px}
+.home .steps{row-gap:20px}
+.home .step{display:grid;grid-template-columns:62px 1fr;column-gap:14px}
+.home .step .node{grid-row:1/3;width:48px;height:48px;margin-bottom:0}
+.home .step p{max-width:none}
+.home .step h3{margin-bottom:4px}
+}
+@media (prefers-reduced-motion:reduce){.hsnap{scroll-behavior:auto}}

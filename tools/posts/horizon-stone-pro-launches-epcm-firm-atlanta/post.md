@@ -16,7 +16,7 @@ Horizon Stone Pro's services include civil and MEP engineering support, drawing 
 
 "Our goal is to give owners and contractors one accountable team across engineering, procurement and construction management," said Carlos Molero, Director of Operations at Horizon Stone Pro.
 
-Horizon Stone Pro is registered in SAM.gov for federal contracting. The company serves Georgia, Texas and the Southeast, with remote delivery nationwide, and its team works in English and Spanish. This approach lets clients add engineering, procurement and project controls capacity without adding full-time staff, while keeping design, sourcing and construction oversight coordinated through a single team.
+Horizon Stone Pro is registered in SAM.gov for federal contracting. The company serves clients nationwide, with licensed partner engineers providing coverage in all 50 states, and its team works in English and Spanish. This approach lets clients add engineering, procurement and project controls capacity without adding full-time staff, while keeping design, sourcing and construction oversight coordinated through a single team.
 
 About Horizon Stone Pro
 
