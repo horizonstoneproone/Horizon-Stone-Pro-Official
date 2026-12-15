@@ -250,7 +250,8 @@
       }).join('');
       e.textContent=out;
     }
-    render(0);
+    /* Keep the real value from the HTML until the count-up actually starts; always end on it. */
+    function finish(){e.textContent=txt;e.style.minWidth='';e.classList.remove('cnt');}
     var cio=new IntersectionObserver(function(es){
       es.forEach(function(en){
         if(!en.isIntersecting)return;
@@ -259,10 +260,10 @@
         function step(ts){
           if(t0===null)t0=ts;
           var p=clamp((ts-t0)/dur,0,1);
-          render(1-Math.pow(1-p,3));
-          if(p<1)w.requestAnimationFrame(step);else{e.textContent=txt;e.style.minWidth='';e.classList.remove('cnt');}
+          if(p<1){render(1-Math.pow(1-p,3));w.requestAnimationFrame(step);}else finish();
         }
-        w.setTimeout(function(){w.requestAnimationFrame(step);},delay);
+        w.setTimeout(function(){render(0);w.requestAnimationFrame(step);},delay);
+        w.setTimeout(finish,delay+dur+1500);
       });
     },{threshold:0.6});
     cio.observe(e);
@@ -404,7 +405,8 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 d.querySelectorAll('[data-r]').forEach(el=>RM?el.classList.add('in'):io.observe(el));
 const fmt=n=>n>=1000?n.toLocaleString('en-US'):String(n);
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);if(RM)return;const el=e.target,to=+el.dataset.count,pre=el.dataset.pre||'',suf=el.dataset.suf||'',t0=performance.now(),dur=+(el.dataset.dur||1700);
-const st=t=>{const k=Math.min(1,(t-t0)/dur),v=Math.round(to*(1-Math.pow(1-k,4)));el.textContent=pre+fmt(v)+suf;if(k<1)requestAnimationFrame(st)};el.textContent=pre+'0'+suf;requestAnimationFrame(st)}),{threshold:.6});
+const fin=el.textContent;const done=()=>{el.textContent=fin};
+const st=t=>{const k=Math.max(0,Math.min(1,(t-t0)/dur)),v=Math.round(to*(1-Math.pow(1-k,4)));if(k<1){el.textContent=pre+fmt(v)+suf;requestAnimationFrame(st)}else done()};el.textContent=pre+'0'+suf;requestAnimationFrame(st);setTimeout(done,dur+1500)}),{threshold:.6});
 d.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
 const mb=d.querySelector('.burger');mb&&mb.addEventListener('click',()=>{const o=de.classList.toggle('menu-open');mb.setAttribute('aria-expanded',o)});
 d.querySelectorAll('.mnav a').forEach(a=>a.addEventListener('click',()=>de.classList.remove('menu-open')));
