@@ -618,6 +618,6 @@ html.js .prose .leader:not(.in):after{transform:scaleY(0)}
 html.js .prose .leader:not(.in) img{clip-path:inset(0 0 100% 0)}
 .prose .leader blockquote p{font-size:31px;line-height:1.26;font-weight:600;letter-spacing:-.015em;color:var(--blue2);margin:0}
 .prose .leader figcaption{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:16px;color:var(--mut)}
-.prose .leader figcaption b{display:block;font-size:20px;color:var(--ink);margin:0 0 2px;letter-spacing:-.01em}
+.prose .leader figcaption{font-size:18px;line-height:1.45}.prose .leader figcaption b{color:var(--ink);font-size:21px;letter-spacing:-.01em}
 .prose .leader .lsaid{display:block}
 @media(max-width:900px){.prose .leader{grid-template-columns:1fr;gap:24px;margin:2.4em 0;padding:30px 24px 28px 32px}.prose .leader img{width:170px}.prose .leader blockquote p{font-size:23px}.prose .leader:before{font-size:170px;top:-20px;right:14px}.prose .leader:after{width:8px}}
