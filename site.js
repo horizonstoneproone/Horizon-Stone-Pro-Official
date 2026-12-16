@@ -13,30 +13,92 @@
   var t=document.getElementById('extra-toggle');
   if(t){var x=document.getElementById('extra-fields');t.addEventListener('click',function(){var o=x.classList.toggle('open');t.textContent=(o?'− Hide':'+ Add')+' project details (optional)';});}
   var f=document.getElementById('contact-form');
-  if(f)f.addEventListener('submit',function(e){
-    e.preventDefault();
+  if(f){
+    var sending=false,sent=false;
     var btn=f.querySelector('button[type="submit"]');
+    var btnHtml=btn?btn.innerHTML:'';
     var ok=document.getElementById('form-ok');
     var err=document.getElementById('form-err');
-    if(err)err.hidden=true;
-    if(btn)btn.disabled=true;
-    fetch('https://formsubmit.co/ajax/sales@horizonstonepro.com',{
-      method:'POST',
-      headers:{'Accept':'application/json'},
-      body:new FormData(f)
-    }).then(function(response){
-      if(!response.ok) throw new Error('Submission failed');
-      return response.json().catch(function(){return {};});
-    }).then(function(data){
-      if(data&&(data.success===false||data.success==='false')) throw new Error('Submission rejected');
-      if(ok)ok.hidden=false;
-      if(typeof fbq==='function') fbq('track','Lead');
-      if(typeof gtag==='function') gtag('event','generate_lead',{event_category:'form'});
-    }).catch(function(){
-      if(btn)btn.disabled=false;
-      if(err)err.hidden=false;
+    var status=document.createElement('p');
+    status.className='fine form-status';
+    status.id='form-status';
+    status.setAttribute('role','status');
+    status.setAttribute('aria-live','polite');
+    status.hidden=true;
+    if(btn&&btn.nextSibling)f.insertBefore(status,btn.nextSibling);else f.appendChild(status);
+    if(err){
+      err.textContent='';
+      err.appendChild(document.createTextNode('We could not send your request. Please try again, or email '));
+      var ml=document.createElement('a');ml.href='mailto:sales@horizonstonepro.com';ml.textContent='sales@horizonstonepro.com';
+      err.appendChild(ml);
+      err.appendChild(document.createTextNode(' or call '));
+      var tl=document.createElement('a');tl.href='tel:+17703558848';tl.textContent='(770) 355-8848';
+      err.appendChild(tl);
+      err.appendChild(document.createTextNode('.'));
+      err.setAttribute('role','alert');
+    }
+    function setSending(on){
+      if(!btn)return;
+      btn.disabled=on;
+      if(on){
+        btn.innerHTML='';
+        var sp=document.createElement('span');sp.className='form-spin';sp.setAttribute('aria-hidden','true');
+        btn.appendChild(sp);
+        btn.appendChild(document.createTextNode('Sending\u2026'));
+        btn.classList.add('is-sending');
+      }else{
+        btn.innerHTML=btnHtml;
+        btn.classList.remove('is-sending');
+      }
+    }
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(sending||sent)return;
+      sending=true;
+      if(err)err.hidden=true;
+      if(ok)ok.hidden=true;
+      setSending(true);
+      f.setAttribute('aria-busy','true');
+      status.textContent='Sending your request\u2026';
+      status.hidden=false;
+      var slow=setTimeout(function(){
+        status.textContent='Still sending, this can take up to a minute. Please keep this page open.';
+      },5000);
+      var ctrl=typeof AbortController==='function'?new AbortController():null;
+      var timedOut=false;
+      var killer=setTimeout(function(){timedOut=true;if(ctrl)ctrl.abort();},90000);
+      var opts={method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)};
+      if(ctrl)opts.signal=ctrl.signal;
+      var confirmed=false;
+      fetch('https://formsubmit.co/ajax/sales@horizonstonepro.com',opts).then(function(response){
+        if(!response.ok) throw new Error('Submission failed');
+        return response.json();
+      }).then(function(data){
+        if(timedOut) throw new Error('Timed out');
+        if(!data||!(data.success===true||data.success==='true')) throw new Error('Submission not confirmed');
+        confirmed=true;
+        clearTimeout(slow);clearTimeout(killer);
+        sending=false;sent=true;
+        f.removeAttribute('aria-busy');
+        status.hidden=true;status.textContent='';
+        if(btn){btn.innerHTML=btnHtml;btn.classList.remove('is-sending');btn.disabled=true;}
+        if(ok)ok.hidden=false;
+        if(typeof fbq==='function') fbq('track','Lead');
+        if(typeof gtag==='function') gtag('event','generate_lead',{event_category:'form'});
+      }).catch(function(){
+        if(confirmed)return;
+        clearTimeout(slow);clearTimeout(killer);
+        sending=false;
+        f.removeAttribute('aria-busy');
+        status.hidden=true;status.textContent='';
+        setSending(false);
+        if(err){
+          err.firstChild.textContent=timedOut?'Your request is taking too long to send and could not be confirmed. Please try again, or email ':'We could not send your request. Please try again, or email ';
+          err.hidden=false;
+        }
+      });
     });
-  });
+  }
   function openHash(){var id=location.hash.slice(1);if(!id)return;var d=document.getElementById(id);if(d&&d.tagName==='DETAILS'){d.open=true;}}
   window.addEventListener('hashchange',openHash);openHash();
   var all=document.getElementById('toggle-all');
