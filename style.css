@@ -1107,3 +1107,10 @@ html.rm .prose .leader:after{transform:none!important}
 .home .step h3{margin-bottom:4px}
 }
 @media (prefers-reduced-motion:reduce){.hsnap{scroll-behavior:auto}}
+
+/* Contact form: sending state (no design change otherwise) */
+.form-status{margin-top:10px;color:var(--blue,#123A7A)}
+.form-status[hidden]{display:none}
+.btn.is-sending,.btn.is-sending:disabled{opacity:.85;cursor:progress}
+.form-spin{display:inline-block;width:15px;height:15px;margin-right:9px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;vertical-align:-2px;animation:spin .8s linear infinite}
+@media (prefers-reduced-motion:reduce){.form-spin{animation-duration:2.4s}}
