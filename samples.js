@@ -1,4 +1,4 @@
-/* Work samples lightbox: opens full redacted sheets from section 06. No inline script needed (CSP-safe). */
+/* Project work lightbox: opens full redacted sheets from section 06. No inline script needed (CSP-safe). */
 (function(){
   var d=document,sets=d.querySelectorAll('.lbset ul[data-g]');
   if(!sets.length)return;
@@ -15,12 +15,12 @@
   var box=null,items=[],idx=0,opener=null,img,cap,num,sx=0,sy=0;
   function build(){
     box=d.createElement('div');box.className='sx';box.hidden=true;
-    box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','Work sample viewer');
+    box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','Project sheet viewer');
     box.innerHTML='<div class="sx-bar"><div class="sx-t"><span class="sx-n"></span><span class="sx-c"></span></div>'+
       '<button type="button" class="sx-x" aria-label="Close viewer">'+X+'</button></div>'+
-      '<div class="sx-main"><button type="button" class="sx-p" aria-label="Previous sample">'+L+'</button>'+
+      '<div class="sx-main"><button type="button" class="sx-p" aria-label="Previous sheet">'+L+'</button>'+
       '<div class="sx-stage"><button type="button" class="sx-img" aria-label="Toggle zoom"><img alt=""></button></div>'+
-      '<button type="button" class="sx-nx" aria-label="Next sample">'+R+'</button></div>'+
+      '<button type="button" class="sx-nx" aria-label="Next sheet">'+R+'</button></div>'+
       '<p class="sx-h">Tap image to zoom · Esc or tap outside to close</p>';
     d.body.appendChild(box);
     img=box.querySelector('.sx-img img');cap=box.querySelector('.sx-c');num=box.querySelector('.sx-n');
@@ -51,7 +51,7 @@
     if(it.w&&it.h){img.setAttribute('width',it.w);img.setAttribute('height',it.h);}
     img.src=it.href;img.alt=it.alt;
     cap.textContent=it.cap;
-    num.textContent='Sample '+(idx+1)+' of '+items.length;
+    num.textContent='Sheet '+(idx+1)+' of '+items.length;
     var s=box.querySelector('.sx-stage');s.scrollLeft=0;s.scrollTop=0;
     var n=items[(idx+1)%items.length];if(n&&n.href!==it.href){var p=new Image();p.src=n.href;}
   }
