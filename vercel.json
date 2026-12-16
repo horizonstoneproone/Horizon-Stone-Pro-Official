@@ -14,7 +14,8 @@
     { "source": "/assets/img/work/roofing.jpg", "destination": "/img/roofing.jpg", "permanent": true }
   ],
   "rewrites": [
-    { "source": "/news/:slug", "destination": "/news/:slug.html" }
+    { "source": "/news/:slug", "destination": "/news/:slug.html" },
+    { "source": "/carlos-molero", "destination": "/carlos-molero.html" }
   ],
   "headers": [
     {
