@@ -113,15 +113,6 @@ def plain_contact(lines):
     return "".join(h)
 
 
-PROFILE_PAGES = {"Carlos Molero": "/carlos-molero"}
-
-
-def quote_name_html(name):
-    """Link a quoted leader's name to their profile page when one exists."""
-    url = PROFILE_PAGES.get(name)
-    return '<a href="%s">%s</a>' % (url, esc(name)) if url else esc(name)
-
-
 def render_plain(meta, body):
     """Press-release style body: FOR IMMEDIATE RELEASE / headline / dek / dateline / quote / About / Media Contact / ###."""
     paras = [" ".join(p.split()) for p in re.split(r"\n\s*\n", body.strip()) if p.strip()]
@@ -168,7 +159,7 @@ def render_plain(meta, body):
             if meta.get("quote_name"):
                 photo = ('<img src="%s" alt="%s" width="720" height="850" loading="lazy">' % (esc(meta["quote_photo"]), esc(meta.get("quote_photo_alt", meta["quote_name"])))) if meta.get("quote_photo") else ""
                 out.append('<figure class="leader">%s<div><blockquote><p>\u201c%s\u201d</p></blockquote><figcaption><span class="lsaid">said <b>%s</b>, %s.</span></figcaption></div></figure>'
-                           % (photo, inline(m.group(1)), quote_name_html(meta["quote_name"]), esc(meta.get("quote_title", ""))))
+                           % (photo, inline(m.group(1)), esc(meta["quote_name"]), esc(meta.get("quote_title", ""))))
             else:
                 out.append("<blockquote><p>\u201c%s\u201d</p><footer>%s</footer></blockquote>" % (inline(m.group(1)), inline(m.group(2))))
             i += 1
@@ -481,12 +472,6 @@ def jsonld(m, url, og, hero):
             },
         ],
     }
-    if m.get("quote_name") in PROFILE_PAGES:
-        art = data["@graph"][0]
-        pub = art.pop("publisher")
-        art["mentions"] = {"@type": "Person", "@id": SITE + PROFILE_PAGES[m["quote_name"]] + "#person",
-                           "name": m["quote_name"], "url": SITE + PROFILE_PAGES[m["quote_name"]]}
-        art["publisher"] = pub
     return json.dumps(data, indent=2, ensure_ascii=False).replace("</", "<\\/")
 
 
