@@ -1,0 +1,76 @@
+/* Sample Deliverables showcase. Matches Horizon Stone Pro light blueprint identity. */
+.sd-note{margin:0 0 36px;padding:22px 24px;border:1px solid var(--ln2);border-left:4px solid var(--blue);background:var(--stone);color:#33415a}
+.sd-note b{display:block;margin-bottom:8px;font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.sd-note p{margin:0;font-size:15.5px;line-height:1.55}
+.sd-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 40px}
+.sd-stats div{padding:18px 18px 16px;border:1px solid var(--ln);background:#fff}
+.sd-stats b{display:block;font-size:28px;letter-spacing:-.03em;color:var(--blue)}
+.sd-stats span{display:block;margin-top:6px;font:500 11.5px/1.35 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.sd-filter{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 36px}
+.sd-filter b{font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin-right:6px}
+.sd-chip{appearance:none;padding:10px 16px;border:1px solid #cfc8ba;border-radius:99px;font:600 13.5px/1 var(--sans);color:#33415a;background:#fff;cursor:pointer;transition:transform .3s var(--ease),border-color .3s,color .3s,background-color .3s,box-shadow .3s}
+.sd-chip:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px)}
+.sd-chip.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 10px 22px -12px rgba(18,58,122,.7)}
+.sd-chip.on:hover{color:#fff}
+.sd-chip:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.sd-svc{margin:0 0 56px}
+.sd-svc[hidden]{display:none}
+.sd-svc-h{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:0 0 22px;padding-bottom:16px;border-bottom:1px solid #E2DDD3}
+.sd-svc-h .num{font:600 13px/1 var(--mono);color:var(--blue)}
+.sd-svc-h h2{margin:8px 0 0;font-size:clamp(26px,3vw,36px)}
+.sd-svc-h p{margin:8px 0 0;color:var(--mu);max-width:640px}
+.sd-grid{display:grid;grid-template-columns:1fr;gap:28px}
+.sd-pkg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:0;border:1px solid var(--ln);background:#fff;overflow:hidden}
+.sd-cover{position:relative;background:#fff;border-right:1px solid #E2DDD3;min-height:280px}
+.sd-cover a{display:block;height:100%;cursor:zoom-in;outline-offset:-3px}
+.sd-cover img{width:100%;height:100%;object-fit:contain;object-position:center;background:#fff;aspect-ratio:3/2}
+.sd-cover .dzb{position:absolute;right:12px;bottom:12px}
+.sd-body{display:flex;flex-direction:column;padding:26px 28px 28px}
+.sd-kicker{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.sd-tag{display:inline-flex;align-items:center;gap:7px;margin:0;padding:5px 9px;border:1px solid #123A7A;color:#123A7A;background:#F3EFE8;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.sd-tag::before{content:"";width:7px;height:7px;background:#123A7A}
+.sd-no{margin:0;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#5B6574}
+.sd-body h3{margin:0 0 10px;font-size:24px}
+.sd-body>p{margin:0;color:var(--mu);font-size:15.5px}
+.sd-meta{margin:18px 0 0;padding-top:16px;border-top:1px solid #E2DDD3;display:grid;gap:8px}
+.sd-meta div{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:baseline}
+.sd-meta dt{font:500 11px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#5B6574}
+.sd-meta dd{margin:0;font:500 12.5px/1.45 var(--mono);color:#123A7A}
+.sd-sheets{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;margin:20px 0 0;padding:0;list-style:none}
+.sd-sheets a{display:block;border:1px solid #E2DDD3;background:#fff;color:#0E1A2B;outline-offset:2px;transition:border-color .25s,transform .25s}
+.sd-sheets a:hover,.sd-sheets a:focus-visible{border-color:#123A7A;transform:translateY(-2px)}
+.sd-sheets img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:#fff}
+.sd-sheets span{display:block;padding:7px 8px 8px;font:500 10.5px/1.25 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#123A7A;border-top:1px solid #E2DDD3}
+.sd-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.sd-actions .btn{justify-content:center}
+.sd-empty{padding:40px;text-align:center;background:var(--stone);border:1px solid #E2DDD3;color:#46526a}
+.sd-home{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sd-home a{display:flex;flex-direction:column;border:1px solid var(--ln);background:#fff;overflow:hidden;transition:transform .4s var(--ease),border-color .3s,box-shadow .4s}
+.sd-home a:hover{transform:translateY(-4px);border-color:var(--ln2);box-shadow:0 24px 50px -32px rgba(18,58,122,.4)}
+.sd-home img{width:100%;aspect-ratio:3/2;object-fit:cover;background:#fff}
+.sd-home span{display:block;padding:16px 18px 18px}
+.sd-home small{display:block;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.sd-home b{display:block;font-size:18px;letter-spacing:-.02em}
+.sd-home em{display:block;margin-top:8px;font-style:normal;color:var(--mu);font-size:14.5px}
+.tcap .tsamp{display:inline-flex;margin-top:12px;font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#cfe0ff;border-bottom:1px solid rgba(207,224,255,.45)}
+.tcap .tsamp:hover{color:#fff;border-color:#fff}
+.xi span{flex-wrap:wrap}
+.xi .xisub{flex-basis:100%;margin:4px 0 0 27px;font:500 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+@media (max-width:1080px){
+.sd-pkg{grid-template-columns:1fr}
+.sd-cover{border-right:0;border-bottom:1px solid #E2DDD3}
+.sd-home{grid-template-columns:1fr 1fr}
+.sd-stats{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+.sd-note{padding:18px}
+.sd-svc-h{flex-direction:column;align-items:flex-start}
+.sd-body{padding:20px}
+.sd-meta div{grid-template-columns:78px 1fr}
+.sd-home{grid-template-columns:1fr}
+.sd-actions .btn{width:100%}
+.sd-sheets{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){
+.sd-chip:hover,.sd-home a:hover,.sd-sheets a:hover{transform:none}
+}
