@@ -250,7 +250,7 @@
   /* ---- reveal on scroll ---- */
   if(!rm&&hasIO){
     var FADE=[
-      '.eyebrow','.shead .sub','.fedtop>p','.pillar','.wrow','.dcard','.step','.fcard','.pcard','.tq','.xsvc','.xcat>.xl','.xchip','.xp','.xr',
+      '.eyebrow','.shead .sub','.fedtop>p','.pillar','.wrow','.dcard','.step','.fcard','.pcard','.xsvc','.xcat>.xl','.xchip','.xp','.xr',
       '.xtools article','.xfi div','.xnotes div','.xt','.also>*','.naics>*','.lbody>*','.qgrid>.ql>*','.qgrid>div>*:not(.form)','.form','.cgrid2>div>*',
       '.crows>div','.cbb>*','.cbg>div>p','.fnote','.xbig','.cta.center','.legend','.ft .ftgrid>div','.rlist li','.pnote','.toc','.acc details','.pgx>*:not(.toc)>*','.stats>div','.whyl>.eyebrow','.covgrid>div:first-child>.sub','.sub','.nfeat','.ncard','.nfacts span','.nfact','.nmc>*','.leader','.nhead','.nempty','.nghc','.mcontact','.nmedia-in>div','.share','.art-foot','.prose>*'
     ].join(',');
@@ -373,7 +373,7 @@
 
   /* ---- cursor spotlight + tilt (desktop pointers only) ---- */
   if(fine&&!rm){
-    $('.dcard,.pcard,.xsvc,.fcard,.tq,.xtools article,.need,.xfi div,.ncard').filter(function(c){return !c.closest('[data-r]');}).forEach(function(c){
+    $('.dcard,.pcard,.xsvc,.fcard,.xtools article,.need,.xfi div,.ncard').filter(function(c){return !c.closest('[data-r]');}).forEach(function(c){
       c.classList.add('spot');
       var tilt=c.matches('.dcard,.pcard,.xsvc,.fcard,.ncard');
       if(tilt)c.classList.add('tilt');
