@@ -1,13 +1,32 @@
 (function(){
   var b=document.getElementById('cookie-banner');
   if(b){
-    var dismissed=false;
-    try{dismissed=localStorage.getItem('hsp-cookie')==='1'||localStorage.getItem('hsp_cookie_ok')==='1';}catch(e){}
-    if(dismissed)b.classList.add('hide');
+    var choice=null;
+    try{
+      choice=localStorage.getItem('hsp-cookie-consent');
+      if(choice!=='accepted'&&choice!=='declined'){
+        if(localStorage.getItem('hsp-cookie')==='1'||localStorage.getItem('hsp_cookie_ok')==='1') choice='accepted';
+      }
+    }catch(e){}
+    if(choice==='accepted'||choice==='declined') b.classList.add('hide');
+    function saveChoice(v){
+      try{
+        localStorage.setItem('hsp-cookie-consent',v);
+        localStorage.setItem('hsp-cookie',v==='accepted'?'1':'0');
+        localStorage.setItem('hsp_cookie_ok',v==='accepted'?'1':'0');
+      }catch(e){}
+      window.HSP_CONSENT=v;
+      b.classList.add('hide');
+    }
     var a=document.getElementById('cookie-accept');
     if(a)a.addEventListener('click',function(){
-      b.classList.add('hide');
-      try{localStorage.setItem('hsp-cookie','1');localStorage.setItem('hsp_cookie_ok','1');}catch(e){}
+      saveChoice('accepted');
+      if(typeof window.__hspLoadTrackers==='function') window.__hspLoadTrackers();
+    });
+    var dcl=document.getElementById('cookie-decline');
+    if(dcl)dcl.addEventListener('click',function(){
+      saveChoice('declined');
+      window['ga-disable-G-XH3NT91CM4']=true;
     });
   }
   var t=document.getElementById('extra-toggle');

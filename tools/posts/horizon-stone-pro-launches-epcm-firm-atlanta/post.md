@@ -1,14 +1,14 @@
-Title: Horizon Stone Pro LLC Launches as an EPCM Firm Headquartered in Atlanta, Georgia
+Title: Horizon Stone Pro LLC Expands Its EPCM Services from Atlanta, Georgia
 Publish date: 2026-12-14
 Category: Press Release
 
 FOR IMMEDIATE RELEASE
 
-Horizon Stone Pro LLC Launches as an EPCM Firm Headquartered in Atlanta, Georgia
+Horizon Stone Pro LLC Expands Its EPCM Services from Atlanta, Georgia
 
-Atlanta company brings engineering, procurement and construction management together under one accountable point of contact
+Atlanta firm, founded in 2024, expands engineering, procurement and construction management under one accountable point of contact
 
-ATLANTA, GA – December 14, 2026 – Horizon Stone Pro LLC, a small business EPCM firm headquartered in Atlanta, Georgia, today announced its launch as a provider of engineering, procurement and construction management services for public and private projects.
+ATLANTA, GA – December 14, 2026 – Horizon Stone Pro LLC, a small business EPCM firm founded in 2024 and headquartered in Atlanta, Georgia, today announced it is expanding its EPCM services for public and private projects.
 
 EPCM stands for Engineering, Procurement and Construction Management. Under this model, one team carries a project from design through delivery, managing the project, producing drawings, building estimates, running procurement, and controlling documents and schedules. Physical construction is executed by prequalified subcontractors under the company's direction, giving clients one accountable point of contact. The company's team manages each project, while licensed partner engineering firms provide design leadership and seal drawings under its direction.
 
