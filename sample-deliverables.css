@@ -47,7 +47,7 @@
 .sd-home{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .sd-home a{display:flex;flex-direction:column;border:1px solid var(--ln);background:#fff;overflow:hidden;transition:transform .4s var(--ease),border-color .3s,box-shadow .4s}
 .sd-home a:hover{transform:translateY(-4px);border-color:var(--ln2);box-shadow:0 24px 50px -32px rgba(18,58,122,.4)}
-.sd-home img{width:100%;aspect-ratio:3/2;object-fit:cover;background:#fff}
+.sd-home img{width:100%;aspect-ratio:3/2;object-fit:contain;background:#fff}
 .sd-home span{display:block;padding:16px 18px 18px}
 .sd-home small{display:block;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
 .sd-home b{display:block;font-size:18px;letter-spacing:-.02em}
