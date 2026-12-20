@@ -1115,3 +1115,13 @@ html.rm .prose .leader:after{transform:none!important}
 .btn.is-sending,.btn.is-sending:disabled{opacity:.85;cursor:progress}
 .form-spin{display:inline-block;width:15px;height:15px;margin-right:9px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;vertical-align:-2px;animation:spin .8s linear infinite}
 @media (prefers-reduced-motion:reduce){.form-spin{animation-duration:2.4s}}
+
+.cookie-actions{display:flex;gap:10px;flex-shrink:0}
+.cookie .btn{white-space:nowrap}
+.amt-start b{font-size:clamp(28px,3.4vw,42px);letter-spacing:-.03em}
+@media (max-width:720px){
+.cookie{left:8px;right:8px;bottom:8px;max-width:none;padding:8px 10px;gap:8px;font-size:11.5px;line-height:1.35;flex-direction:row;align-items:center}
+.cookie p{margin:0;flex:1}
+.cookie-actions{flex-direction:column;gap:6px}
+.cookie .btn{padding:7px 10px;font-size:12px}
+}
